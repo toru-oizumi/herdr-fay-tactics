@@ -4,7 +4,7 @@ Validated on 2026-12-12. No private artwork or history was read or imported. The
 
 ## Local and synthetic checks
 
-- Locked npm ci --ignore-scripts completed. Strict production checkJs, Biome lint/format, Node fixtures, actionlint 1.7.12, gitleaks 8.30.1 and registry npm audit passed (zero reported advisories at execution).
+- Locked npm ci --ignore-scripts completed. Strict production checkJs, Biome lint/format, 17 Node fixture tests, actionlint 1.7.12, gitleaks 8.30.1 and registry npm audit passed (zero reported advisories at execution).
 - Node fixtures cover no target, unconfigured target, target without reporting agents, confirmed zero, partial unknown, blocked count, local/named/exact target, duplicate scope, connection availability, unrecognized/prototype-property statuses, stale callbacks, departed units, tab mismatch and pagination. Tests call the actual render callbacks through a synthetic host.
 - `node scripts/probe-gates.mjs` used a disposable local repository: the edit hook returned exit 2 with TS2322; an actual git commit failed before HEAD existed; repairing the source allowed the real pre-commit hook and commit. Separate formatting, behavior, workflow, personal-path and high-entropy synthetic-token mutations failed at their expected gates. Final repaired edit/full checks passed.
 - A missing public type contract was caught by the disposable-copy check and corrected. Automatically generated host definitions remain excluded; the handwritten used-API contract is included.
@@ -27,6 +27,10 @@ The owner explicitly approved new public repository creation/push and the task-c
 - The two synthetic terminals were confirmed to be this task's only test-space terminals before cleanup. The test space was closed, both processes were confirmed finished, and only the unchanged task-created test-only layout file was removed. The final separate Atelier layout/mod remain installed.
 - Original main layout selection, space, tab and focused pane were restored and confirmed by Herdr status (no errors). Existing layout/prototype hashes remained unchanged. No existing work session was restarted or ended.
 - English README.md and Japanese README.ja.md now contain equivalent commands, linked references, requirements, scope, installation/removal, hooks, repair, validation and troubleshooting. Automated checks compare command blocks and verify local links. Installer function and actual CLI tests use temporary synthetic app homes, verify collision refusal and preserve modified/unknown content.
+
+## Hosted CI evidence
+
+[Checks run 48952794383](https://github.com/toru-oizumi/herdr-fay-tactics/actions/runs/48952794383) completed successfully for public commit `8e6276a1df338973bbdc5ae622f56b284892ba7e`. Logs confirmed locked installation, public-file boundary, strict types, lint/format, synthetic tests, preview consistency, actionlint, file/history gitleaks, dependency audit and negative gate probes. Public visibility and remote main HEAD were independently checked. Later documentation-only revisions should be matched to their own runs.
 
 ## Remaining limits
 

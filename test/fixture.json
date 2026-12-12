@@ -1,0 +1,47 @@
+{
+  "scopeName": "Fay Tactics Demo",
+  "machines": [{ "name": null, "layout": "ready" }],
+  "spaces": [
+    {
+      "id": "demo-space",
+      "name": "Fay Tactics Demo",
+      "named": true,
+      "machine": null,
+      "tabs": [{ "id": "demo-tab" }]
+    }
+  ],
+  "agents": [
+    {
+      "address": "demo-1",
+      "space": "demo-space",
+      "tab": "demo-tab",
+      "tab_name": "星の観測",
+      "status": "blocked",
+      "program": { "name": "Demo Agent" }
+    },
+    {
+      "address": "demo-2",
+      "space": "demo-space",
+      "tab": "demo-tab",
+      "tab_name": "橋の設計",
+      "status": "working",
+      "program": { "name": "Demo Agent" }
+    },
+    {
+      "address": "demo-3",
+      "space": "demo-space",
+      "tab": "demo-tab",
+      "tab_name": "街道の調査",
+      "status": "done",
+      "program": { "name": "Demo Agent" }
+    },
+    {
+      "address": "demo-4",
+      "space": "demo-space",
+      "tab": "demo-tab",
+      "tab_name": "野営の準備",
+      "status": "idle",
+      "program": { "name": "Demo Agent" }
+    }
+  ]
+}

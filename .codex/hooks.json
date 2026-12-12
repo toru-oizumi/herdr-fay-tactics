@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/post-edit.mjs\"",
+            "timeout": 60,
+            "statusMessage": "Checking repository edits"
+          }
+        ]
+      }
+    ]
+  }
+}

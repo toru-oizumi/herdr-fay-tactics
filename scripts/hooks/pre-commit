@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if ! git diff --quiet; then
+  echo "pre-commit:1: Unstaged tracked edits would differ from the tested index. Stage or stash them, then rerun git commit." >&2
+  exit 1
+fi
+exec node scripts/validate.mjs

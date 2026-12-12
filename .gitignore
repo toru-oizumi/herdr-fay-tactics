@@ -1,0 +1,7 @@
+*.error
+*.png
+node_modules/
+.DS_Store
+mods/**/gpui-kit.d.ts
+jsconfig.json
+.local/

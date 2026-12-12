@@ -16,11 +16,20 @@ Validated on 2026-12-12. No private artwork or history was read or imported. The
 - The image loader did not display the initial image-based art in this environment; the final UI uses native rectangles instead. All unused image experiments were removed from this repository.
 - Existing main layout, existing Fay Tactics layout and prototype source/assets had matching recorded hashes before final publication review. No existing agent or work session was restarted.
 
-## Remaining limits and blocked actions
+## Continuation after explicit approval
 
-- Actual pointer click and resulting native keyboard focus are **not verified**. The computer-use surface returned an older/different work view while Herdr's own shot showed the test view; no click was sent to that mismatched view. Synthetic callback tests prove routing arguments and boundary checks only.
-- An attempted final update to the newly-created installed mod and creation of a second synthetic tab for a native focus test was rejected before execution by automatic approval review. The stated reason was that writes outside the repository and tab/process creation could violate the no-existing-layout/session-change constraint. The operation was not retried. Final repository code includes later scope/prototype-state hardening that has not been recopied into the installed test mod.
-- The new test layout/space may still be selected and its synthetic process may remain running. Returning to the previously selected layout/space and cleaning up only this task's test objects needs a separately approved native operation. Existing original layouts are not overwritten.
+The owner explicitly approved new public repository creation/push and the task-created test objects' final update, verification and cleanup on 2026-12-12. The earlier automatic-review blocks were not bypassed; the approved operations were retried through normal tools.
+
+- The new public repository was created at https://github.com/toru-oizumi/herdr-fay-tactics. No existing repository visibility was changed. Publication/remote HEAD and hosted CI are checked separately from native behavior.
+- Final main.js/model.js/art.js were copied only to this task's newly created installed mod. Native herdr-app check passed there.
+- A second synthetic tab was created only in this task's test space. Calling the real agent.focus command switched from that tab/pane back to the synthetic blocked agent's tab and pane. Herdr status confirmed the selected space, tab, pane and agent, with no errors. This verifies the native command API, **not pointer delivery**.
+- Actual pointer click remains **unverified**. The computer-use surface continued returning a mismatched older work view even after raising the window. No click was sent to that mismatched surface. Synthetic tests exercise the actual click callbacks and current-scope revalidation, but do not substitute for a native click.
+- The two synthetic terminals were confirmed to be this task's only test-space terminals before cleanup. The test space was closed, both processes were confirmed finished, and only the unchanged task-created test-only layout file was removed. The final separate Atelier layout/mod remain installed.
+- Original main layout selection, space, tab and focused pane were restored and confirmed by Herdr status (no errors). Existing layout/prototype hashes remained unchanged. No existing work session was restarted or ended.
+- English README.md and Japanese README.ja.md now contain equivalent commands, linked references, requirements, scope, installation/removal, hooks, repair, validation and troubleshooting. Automated checks compare command blocks and verify local links. Installer function and actual CLI tests use temporary synthetic app homes, verify collision refusal and preserve modified/unknown content.
+
+## Remaining limits
+
 - Repo-local Codex hook trust has not been approved automatically. The handler was tested directly, but automatic lifecycle delivery awaits normal /hooks or Settings > Hooks review. Existing global hooks/config are untouched.
-- Creating the new public repository was also rejected by automatic approval review for insufficient explicit approval of the exact public creation action. No remote repository was created and no push occurred. GitHub-hosted CI has therefore not run; local equivalent gates passed. The local initial commit is available for review. Existing repositories and visibility were not changed.
-- CI results and branch protection are not implied by local validation. The workflow is present; protection requiring its check is an owner setting and has not been enabled implicitly.
+- Hosted CI results must be matched to the published commit at [Actions](https://github.com/toru-oizumi/herdr-fay-tactics/actions). A local pass does not imply a hosted pass. Branch protection remains an owner setting and was not silently configured.
+- Native pointer/keyboard delivery must still be checked from a computer-use surface showing the current test window. No production workflow or Herdr Gallery submission was run.

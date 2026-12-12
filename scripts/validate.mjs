@@ -44,6 +44,7 @@ try {
   run("lint and format", process.execPath, [
     "node_modules/@biomejs/biome/bin/biome",
     "check",
+    "--error-on-warnings",
     ".",
   ]);
   run("synthetic tests", process.execPath, [
@@ -51,6 +52,8 @@ try {
     "test/model.test.js",
     "test/view.test.js",
     "test/gates.test.js",
+    "test/install.test.js",
+    "test/docs.test.js",
   ]);
   run("synthetic preview", process.execPath, [
     "scripts/preview.mjs",

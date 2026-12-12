@@ -6,6 +6,7 @@ export function violations(name, content) {
     !/^(mods|layouts|test|types|scripts|docs|\.github|\.codex)\//.test(name) &&
     !new Set([
       "README.md",
+      "README.ja.md",
       "RECIPE.md",
       "AGENTS.md",
       "LICENSE",

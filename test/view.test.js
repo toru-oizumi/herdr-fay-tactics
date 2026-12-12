@@ -93,3 +93,11 @@ test("pagination preserves address keys and every unit is reachable", () => {
   tree = v.render();
   assert.ok(find(tree, "unit-demo-9") || find(tree, "unit-demo-8"));
 });
+
+test("blank configured scope renders unconfigured without exposing a unit", () => {
+  setup();
+  setData({ ...structuredClone(fixture), props: { scopeName: "" } });
+  const tree = new Atelier().render();
+  assert.match(words(tree), /対象未設定/);
+  assert.equal(find(tree, "map-demo-1"), undefined);
+});

@@ -1,25 +1,27 @@
-# Fay Tactics Atelier
+# Fay Tactics Atelier — late-16-bit visual review
 
-A compact original tactical scene beside real coding terminals.
+A richly shaded original highland and a large expressive teal-haired strategist beside the real active terminal. This is a review proposal, not a newly installed or native-verified theme.
 
-![Synthetic illustration](preview.svg)
+![Shared-scene synthetic illustration](preview.svg)
 
 ## What you see
 
-A 350 px left column: Herdr navigation at the top, gold 19 px title, 320 × 192 gridded green highland with a rising sand path, up to eight numbered units, a 60 × 68 original pixel portrait in a navy dialogue box, and paged roster. Cream text and gold headings separate destination, message and state. The sidebar scrolls. The remaining width shows Herdr's real active tab, pane header and terminals.
+A 640 px scrollable left column: a gold title on navy, a 576×432 forest/river/bridge/cliff terrain plate, numbered live units, a 224×224 upper-bust portrait with a turquoise diamond hair ornament, and a double navy/gold dialogue frame beside her. The lower roster keeps the existing pagination and explicit status labels. The flexible right column remains Herdr's native active tab, headers and terminals.
+
+The terrain uses a 288×216 original indexed pixel plate; the portrait uses a 128×128 transparent plate. Both were newly generated and converted, without importing pixels from the private reference. Small gold rules and inset corners separate the regions. The board grid is subtle rather than a flat checkered lawn. The shared scene is currently 640×1106 for the four-agent fixture and grows/scrolls for more visible rows.
 
 ## How it behaves
 
-Blocked is `!` amber, working `◆` mint, done `✓` lavender, idle `•` grey. Unknown status is `?`. Counts never infer zero from missing reports. Clicking either a map unit or roster row checks the current local named target and tab again before agent.focus. No background timers or animation run. Native keyboard navigation remains Herdr's default global order. Roster pages contain eight units in blocked-first, then address order.
+Existing rules stay: exact named local space, blocked-first then address order, eight units per page, recognized status labels and colors, current-scope revalidation before agent.focus, and unknown counts for incomplete reports. No new unit role, movement, assignment or waiting-state behavior was added. The next-agent order stays global and unchanged. Status words and click identities come from model.js, not painted text in the artwork.
 
 ## Built from
 
-layouts/fay-tactics-atelier.json is a root row with a fixed left column and a flexible work column. It uses shipped sheet-side, sheet-tabs and sheet-pane plus one custom mod. main.js renders, model.js projects typed host reports and validates focus membership, art.js draws original pixel rectangles. It reads spaces(), agents(), machines(), props(); its only command is agent.focus. It does not read files, fetch, run programs, or send terminal input. Herdr Pasture's public recipe was consulted only for focus behavior; no source or artwork was copied.
+The root row's left column is 640 px; the right-side terminal tree is retained. art-data.js supplies original palettes and run-length pixels, art.js turns them into merged rectangles, and scene.js supplies one ordered presentation model. main.js renders it natively. scripts/preview.mjs exports that exact scene, with a separately labeled synthetic terminal for review. The mod's only command remains agent.focus. There is no network, process execution, file reading or terminal input in the mod.
 
 ## Watch out
 
-Scope defaults to the named local space Fay Tactics; a same-named tab does not qualify. More than one matching space makes scope unknown. Partial unknown reports preserve known rows but invalidate the waiting count. A stale click must not focus a departed unit. The host contract here covers only the used API and still needs native verification on new host versions. Synthetic tests do not simulate the GPU layout. The preview is an illustration, not a native screenshot.
+This revision was not installed or visually checked on Mac. The native rectangle fallback is detailed and requires performance profiling before adoption; the PNG does not establish GPU smoothness or keyboard focus. Font metrics can differ. Preserve the existing target/focus behavior while reviewing the appearance. A same-named tab does not qualify as a target space. Do not copy the private reference into this repository. See docs/ART.md for provenance and conversion details.
 
-## Done when
+## Done for this review
 
-The common checks and negative probes pass. A native check and visual inspection show the map, portrait, dialogue and real terminal. With a disposable personal reporting agent, click the unit and confirm the target tab, pane and keyboard focus. Record which native checks actually ran rather than treating mocks as proof.
+The same fixture, palette and geometry render in the synthetic/native adapters; scope/focus tests and all development gates pass; the mobile PNG is visually inspected; a review PR records remaining native checks. Native adoption, state-specific specification work and a default-branch merge are later decisions with the owner.

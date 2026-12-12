@@ -10,10 +10,10 @@
       "id": "atelier",
       "type": "column",
       "size": {
-        "px": 350
+        "px": 640
       },
-      "min": 350,
-      "max": 350,
+      "min": 640,
+      "max": 640,
       "children": [
         {
           "id": "top",

@@ -10,6 +10,7 @@
     "includes": [
       "**",
       "!**/*.svg",
+      "!mods/fay-tactics-atelier/art-data.js",
       "!**/*.md",
       "!**/*.yml",
       "!**/package-lock.json",

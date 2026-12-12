@@ -16,7 +16,14 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const layout = "layouts/fay-tactics-atelier.json",
   mod = "mods/fay-tactics-atelier";
-const names = ["main.js", "model.js", "art.js", "mod.json"];
+const names = [
+  "main.js",
+  "model.js",
+  "art.js",
+  "art-data.js",
+  "scene.js",
+  "mod.json",
+];
 export function install(home) {
   for (const name of [layout, mod])
     if (existsSync(join(home, name)))

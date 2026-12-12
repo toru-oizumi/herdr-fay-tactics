@@ -1,5 +1,15 @@
 # Verification record
 
+## Current late-16-bit review proposal
+
+This review revision changes presentation only. model.js and the right-side terminal behavior remain unchanged. The new terrain and larger portrait were generated independently, not extracted from the privately inspected reference. The SVG and mobile PNG were visually inspected against that reference. Both the native adapter and SVG use scene.js with the same fixture, coordinates, colors, text and hit identities; the view test compares every ordered native element against that scene.
+
+20 tests and the shared local validation entry pass, including existing focus/scope failures, new asset coverage and shared-render consistency. Generated data stays canonical and type-checked; it is validated structurally instead of formatted as handwritten source. Native materialization needs roughly 58,000 primitives for the four-unit fixture, a performance risk to profile before adoption. This revision was not installed, shown or clicked in the Mac app. It is a synthetic visual review; the owner requested live specification work later. No common-use settings or sessions were changed. See [ART.md](ART.md) for provenance, design choices and remaining checks.
+
+The records below describe the earlier main release. They do **not** certify native behavior of this redesign. Review-PR CI must be matched to its own head commit.
+
+## Earlier main-release evidence
+
 Validated on 2026-12-12. No private artwork or history was read or imported. The existing prototype was read to identify its scope and status semantics; implementation and all pixel art here are new. The public Pasture recipe was consulted only for agent.focus behavior. Preview is generated from original native art and synthetic text, not a live capture.
 
 ## Local and synthetic checks

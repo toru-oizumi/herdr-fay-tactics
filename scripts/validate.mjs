@@ -54,6 +54,7 @@ try {
     "test/gates.test.js",
     "test/install.test.js",
     "test/docs.test.js",
+    "test/scene.test.js",
   ]);
   run("synthetic preview", process.execPath, [
     "scripts/preview.mjs",

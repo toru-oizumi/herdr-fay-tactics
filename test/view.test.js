@@ -101,3 +101,34 @@ test("blank configured scope renders unconfigured without exposing a unit", () =
   assert.match(words(tree), /対象未設定/);
   assert.equal(find(tree, "map-demo-1"), undefined);
 });
+
+test("native view uses the same ordered primitives as the exported scene", async () => {
+  setup();
+  const { buildScene } = await import("../mods/fay-tactics-atelier/scene.js");
+  const { project } = await import("../mods/fay-tactics-atelier/model.js");
+  const scene = buildScene(
+    project(
+      fixture.spaces,
+      fixture.agents,
+      fixture.machines,
+      fixture.scopeName,
+    ),
+  );
+  const native = new Atelier().render().items[0];
+  assert.equal(native.items.length, scene.items.length);
+  assert.deepEqual(native.attributes.overflow_hidden, []);
+  for (let i = 0; i < scene.items.length; i++) {
+    const item = scene.items[i],
+      node = native.items[i];
+    assert.equal(node.attributes.left[0], item.x);
+    assert.equal(node.attributes.top[0], item.y);
+    if (item.kind === "rect") {
+      assert.equal(node.attributes.bg[0], item.color);
+      assert.equal(node.attributes.w[0], item.w);
+      assert.equal(node.attributes.h[0], item.h);
+    } else if (item.kind === "text") {
+      assert.equal(node.items[0], item.text);
+      assert.equal(node.attributes.text_size[0], item.size);
+    } else assert.equal(node.attributes.id[0], item.id);
+  }
+});

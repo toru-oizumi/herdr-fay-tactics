@@ -2,6 +2,8 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
+> Visual review branch: new terrain, a larger expressive portrait and navy/gold dialogue. The left preview and native renderer use the same ordered scene primitives, palette and geometry. Status and focus rules are unchanged. This revision has not been installed or visually verified in a Mac window; native performance still needs review.
+
 An original 16-bit tactical sidebar for Herdr: a gridded highland, numbered units, a pixel strategist, dialogue and a paged roster. The right side remains the active tab's **real terminals**.
 
 ![Synthetic design illustration](preview.svg)
@@ -48,7 +50,7 @@ npm test
 node scripts/preview.mjs
 ```
 
-The fixture is [test/fixture.json](test/fixture.json). `preview.svg` is generated from new original pixel art and synthetic text, **not a session capture**. Regeneration must match the committed preview; edit validation checks this.
+The fixture is [test/fixture.json](test/fixture.json). `preview.svg` is generated from the exact shared runtime scene with original pixel art and synthetic text, **not a session capture**. Regeneration must match the committed preview; edit validation checks this.
 
 ## Separate installation and removal
 
@@ -61,7 +63,7 @@ herdr-app do layout.switch '{"name":"fay-tactics-atelier"}'
 herdr-app status
 ```
 
-The installer uses `HERDR_APP_HOME` when set, otherwise Herdr's default configuration location. It copies only the new `fay-tactics-atelier` layout and four mod source files. It refuses either existing name, copies no settings/keys/generated host types, and never launches or restarts a session. For another app home, use `node scripts/install.mjs --home <app-home>` and configure the Herdr CLI for the same app home. The fixed sidebar is 350 logical pixels; the remaining width uses Herdr's active tab and terminal theme.
+The installer uses `HERDR_APP_HOME` when set, otherwise Herdr's default configuration location. It copies only the new `fay-tactics-atelier` layout and six mod source files. It refuses either existing name, copies no settings/keys/generated host types, and never launches or restarts a session. For another app home, use `node scripts/install.mjs --home <app-home>` and configure the Herdr CLI for the same app home. The fixed sidebar is 640 logical pixels; the remaining width uses Herdr's active tab and terminal theme.
 
 If a name is taken, stop and rename the new layout/mod and their references before installation. Never overwrite `main`, an existing Fay Tactics layout, or another user's configuration. Change the new layout's `scopeName` prop to an existing personal space; the mod does not create one. Read [RECIPE.md](RECIPE.md) for the node tree and behavior.
 
@@ -71,7 +73,7 @@ To remove the installed files, first return to your **previous layout** using He
 node scripts/install.mjs --remove
 ```
 
-Use the same `--home <app-home>` if applicable. Removal checks the layout and all four source files against this checkout. Modified files, symlinks or unknown extra files cause it to stop so you can back up and remove them manually. Only unchanged new Atelier files and recognized generated mod metadata are removed; other layouts, settings, keys and sessions stay intact.
+Use the same `--home <app-home>` if applicable. Removal checks the layout and all six source files against this checkout. Modified files, symlinks or unknown extra files cause it to stop so you can back up and remove them manually. Only unchanged new Atelier files and recognized generated mod metadata are removed; other layouts, settings, keys and sessions stay intact.
 
 ## Hooks and repairing failures
 
@@ -105,7 +107,7 @@ GitHub Actions runs the same full entry for PRs and main pushes. Dependencies us
 - **Click does nothing:** the unit may have disappeared or moved since rendering. Recheck the target scope/tab. Use `herdr-app status` for host errors. Actual Mac click behavior must be checked separately from mocks.
 - **Missing/wrong tool:** install the versions above, run `npm ci --ignore-scripts`, then rerun the failing entry. Do not skip the gate.
 - **Install/remove refuses:** a collision or local customization was detected. Preserve the existing files; choose a new name or back up your changes before manual removal.
-- **Short window:** scroll the left panel. The sidebar requires 350 logical pixels of width.
+- **Short window:** scroll the left panel. The sidebar requires 640 logical pixels of width.
 
 ## Public materials
 

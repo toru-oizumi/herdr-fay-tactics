@@ -50,6 +50,8 @@ export interface Element {
   gap(n: number): Element;
   bg(color: string): Element;
   text_size(n: number): Element;
+  font_family(name: string): Element;
+  text_center(): Element;
   text_color(color: string): Element;
   border_1(): Element;
   border_color(color: string): Element;
@@ -60,8 +62,33 @@ export interface Element {
   items_center(): Element;
   justify_between(): Element;
   overflow_y_scrollbar(): Element;
+  overflow_hidden(): Element;
   cursor_pointer(): Element;
   truncate(): Element;
   hover(callback: (element: Element) => Element): Element;
   on_click(callback: (event: unknown, cx: Context) => void): Element;
 }
+
+export type Primitive =
+  | { kind: "rect"; x: number; y: number; w: number; h: number; color: string }
+  | {
+      kind: "text";
+      w?: number;
+      align?: "center";
+      x: number;
+      y: number;
+      text: string;
+      size: number;
+      color: string;
+      font: "ui" | "serif" | "mono";
+    }
+  | {
+      kind: "hit";
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      id: string;
+      address?: string;
+      action?: "prev" | "next";
+    };

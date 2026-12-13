@@ -29,7 +29,13 @@ for (const [label, ss, aa, mm, name] of [
 ]) {
   const temp = mkdtempSync(join(tmpdir(), "fay-native-check-"));
   try {
-    for (const file of ["art.js", "model.js", "mod.json"])
+    for (const file of [
+      "art.js",
+      "art-data.js",
+      "scene.js",
+      "model.js",
+      "mod.json",
+    ])
       copyFileSync(`${directory}/${file}`, join(temp, file));
     const snapshot = project(ss, aa, mm, name);
     const patched = main.replace(

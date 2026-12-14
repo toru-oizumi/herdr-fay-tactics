@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "FAY TACTICS — タイトルカード",
+  "overlay": {
+    "kind": "dialog",
+    "width": 560,
+    "height": 0.92,
+    "frame": "none"
+  },
+  "palette": [
+    {
+      "title": "FAY TACTICS — タイトルカード",
+      "command": "mod.open",
+      "args": {
+        "name": "fay-title-card"
+      },
+      "group": "Mod",
+      "words": "fay tactics title card ファイ タイトル 月夜の星図"
+    }
+  ]
+}

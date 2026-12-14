@@ -2,7 +2,17 @@ import { execFileSync } from "node:child_process";
 import { lstatSync, readFileSync } from "node:fs";
 export function violations(name, content) {
   const issues = [];
+  const runtimeSource =
+    /^runtime\/(?:src\/mods\/fay-(?:tactics-atelier|title-card)\/[a-z-]+\.ts|types\/[a-z-]+\.d\.ts|test\/[a-z.-]+\.mjs|layouts\/fay-tactics\.json|examples\/fay-tactics-providers\.example\.json|mods\/fay-(?:tactics-atelier|title-card)\/mod\.json|package(?:-lock)?\.json|biome\.json|tsconfig\.json|README\.md|LICENSE|\.gitignore|\.node-version)$/.test(
+      name,
+    );
+  const runtimeImage =
+    /^runtime\/mods\/fay-(?:tactics-atelier|title-card)\/assets\/[a-z0-9-]+\.(?:png|gif)$/.test(
+      name,
+    );
   if (
+    !runtimeSource &&
+    !runtimeImage &&
     !/^(mods|layouts|test|types|scripts|docs|\.github|\.codex)\//.test(name) &&
     !new Set([
       "README.md",
@@ -22,7 +32,8 @@ export function violations(name, content) {
   )
     issues.push("unexpected public file");
   if (
-    /\.(png|jpe?g|webp|pem|key|env|log|zip)$/i.test(name) ||
+    (/\.(png|gif|jpe?g|webp|pem|key|env|log|zip)$/i.test(name) &&
+      !runtimeImage) ||
     name.includes(".local/")
   )
     issues.push("private/binary artifact forbidden");

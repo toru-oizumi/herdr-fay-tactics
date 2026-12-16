@@ -1,0 +1,6 @@
+node_modules/
+mods/**/*.js
+.DS_Store
+fay-tactics-providers.json
+!mods/fay-tactics-atelier/assets/*.png
+!mods/fay-title-card/assets/*.png

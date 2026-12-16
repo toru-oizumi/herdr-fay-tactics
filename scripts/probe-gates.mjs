@@ -65,6 +65,18 @@ try {
   console.log("PASS repair allows real pre-commit and commit");
   const probes = [
     [
+      "source-art",
+      "runtime/mods/fay-title-card/assets/source-probe.png",
+      () => {
+        const bytes = Buffer.alloc(24);
+        bytes.write("PNG", 1);
+        bytes.writeUInt32BE(1254, 16);
+        bytes.writeUInt32BE(1254, 20);
+        return bytes;
+      },
+      /source-sized art forbidden/,
+    ],
+    [
       "format",
       "test/fixture.json",
       (s) => JSON.stringify(JSON.parse(s)),
@@ -106,6 +118,7 @@ try {
     try {
       prior = readFileSync(target, "utf8");
     } catch {}
+    mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, mutate(prior || ""));
     r = run(process.execPath, ["scripts/validate.mjs"]);
     assert.notEqual(r.status, 0, `${label} unexpectedly passed`);

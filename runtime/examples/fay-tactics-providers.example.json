@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "private": {
+      "provider": "claude-code",
+      "claudeConfigDir": ".claude",
+      "model": "haiku"
+    },
+    "Harbor": {
+      "provider": "claude-code",
+      "claudeConfigDir": ".claude-harbor",
+      "model": "haiku"
+    },
+    "Sanctuary": {
+      "provider": "codex",
+      "codexHome": ".codex-sanctuary",
+      "credentialStore": "file"
+    }
+  }
+}

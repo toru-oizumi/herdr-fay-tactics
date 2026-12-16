@@ -47,6 +47,16 @@ try {
     "--error-on-warnings",
     ".",
   ]);
+  run("canonical TypeScript build", "npm", [
+    "--prefix",
+    "runtime",
+    "run",
+    "build",
+  ]);
+  run("canonical migration safety", process.execPath, [
+    "--test",
+    "test/runtime-install.test.js",
+  ]);
   run("synthetic tests", process.execPath, [
     "--test",
     "test/model.test.js",
@@ -59,6 +69,12 @@ try {
   run("synthetic preview", process.execPath, [
     "scripts/preview.mjs",
     "--check",
+  ]);
+  run("canonical TypeScript runtime", "npm", [
+    "--prefix",
+    "runtime",
+    "run",
+    "check",
   ]);
   if (edit) process.exit(0);
   checkTool("actionlint", "1.7.12", [".github/workflows/checks.yml"]);

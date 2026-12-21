@@ -9,6 +9,7 @@
     "ignoreUnknown": false,
     "includes": [
       "**",
+      "!runtime",
       "!**/*.svg",
       "!mods/fay-tactics-atelier/art-data.js",
       "!**/*.md",

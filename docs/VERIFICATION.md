@@ -57,3 +57,7 @@ Local `npm run validate -- --audit --probes` passed with canonical compilation/l
 Independent Herdr App 0.1.21 checks passed for generated canonical companion/reader code and a synthetic native fixture using four unit statuses plus long Japanese at narrow width. Installation is a separate operation and uses the same tested installer API with a private prepared layout. Both installed variants, title assets and keys/settings are backed up outside scanned directories; the current trial remains available because no live window switch was issued.
 
 **Pending live step:** the user-owned `--finish-migration` entry selects canonical Fay, waits for native processing, checks errors and unchanged terminal context, and only then retires the roam picker entry/mod to the backup. It was tested with fixtures, not run against the user's live window. This agent is outside a Herdr-managed context and does not bypass the skill's focused-session restriction. Actual live appearance/scrolling/focus return and the final one-menu result remain unverified until that step succeeds. GitHub CI status is reported separately from these local/native-check results.
+
+## 次期設計の引き継ぎに関する追記
+
+`docs/HANDOFF.md` と `docs/MOCK_COMPARISON.ja.md` は設計協議の申し送り。今回のセッションでは環境セットアップ後と再確認依頼時に `npm run validate -- --audit --probes` が終了コード0で通過した。Herdrのインストール・レイアウト切替・native入力／GPU受入はこのセッションでは実施していない。画面モックは公開の既存ポートレートを参照した合成の静的候補であり、採用済みUIでも実機証跡でもない。過去の本書のnative記録と区別する。引き継ぎ文書追加後のゲート結果は引き継ぎ元の最終返信で報告する。

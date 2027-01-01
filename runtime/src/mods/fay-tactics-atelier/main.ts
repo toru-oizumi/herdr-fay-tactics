@@ -79,6 +79,8 @@ import {
 import {
   compactStatus,
   nextSpeech,
+  personaStatus,
+  readLocalPersona,
   readAutomatic,
   readHistory,
   saveAutomatic,
@@ -532,7 +534,8 @@ export default class Atelier extends View {
           timeout: 15_000,
         });
         const { message, command } = providerAuth(route, result);
-        state.diagnostic = `[${scope} · ${providerName(route)}] ${message}`;
+        const persona = await readLocalPersona(readTextFile, appHome());
+        state.diagnostic = `[${scope} · ${providerName(route)}] ${message} / ${personaStatus(persona.source)}`;
         state.reconnect = command;
       } catch (error) {
         state.diagnostic = route
@@ -583,13 +586,19 @@ export default class Atelier extends View {
             throw new Error("Codex has no ChatGPT session for this profile");
           }
         }
-        const call = providerInvocation(home(), route, {
-          history: providerHistory(state.history, route),
-          status: compactStatus(current),
-          question,
-          events,
-          mode,
-        });
+        const persona = await readLocalPersona(readTextFile, appHome());
+        const call = providerInvocation(
+          home(),
+          route,
+          {
+            history: providerHistory(state.history, route),
+            status: compactStatus(current),
+            question,
+            events,
+            mode,
+          },
+          persona.prompt,
+        );
         const result = await exec(call.command, call.args, {
           cwd: "/tmp",
           timeout: 60_000,

@@ -49,6 +49,20 @@ Finish is a user-invoked native entry point: it accepts only an active Fay/roam 
 
 To uninstall, first select another layout yourself, move the canonical layout and its two managed companion/reader mod directories outside scanned directories, and retain any pre-existing title mod/art. Restore layouts/mods from the reported backup to roll back. Do not restore global keys/settings over subsequent edits or delete sessions. No restart is required.
 
+## Shared Fay persona (optional, private)
+
+The private [fay-assets persona master](https://github.com/toru-oizumi/fay-assets/blob/main/catalog/fay-persona.md) is the single source of character identity across Muse, Dots and Herdr. This public repository maintains only generic fallback speech and Herdr-specific operational constraints. It does not require private repo access to install, build or test.
+
+After reviewing the master, set `FAY_ASSETS_DIR` to your authorized local checkout and provision the file explicitly. Repeat this copy when the master is updated; it replaces the local persona, so review local changes before refreshing.
+
+```sh
+# FAY_ASSETS_DIR points to your authorized local fay-assets checkout.
+app_home="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
+install -m 600 "$FAY_ASSETS_DIR/catalog/fay-persona.md" "$app_home/fay-character-persona.md"
+```
+
+The runtime reads only that local file on each provider conversation (manual or automatic), including both Claude Code and Codex. The file must begin with `<!-- fay-persona:v1 -->` followed by nonempty Markdown, at most 12,000 characters. No background network fetch, credentials, or private CI dependency. Missing, invalid, or unreadable files use the generic fallback; **接続診断** reports whether the local persona or fallback is active. Local provisioning opts into sending this personality text to the configured conversation providers for all groups. Keep it limited to common identity/voice; never include credentials, group-specific information, terminal logs, or personal/work secrets. The local setting cannot grant tools or change scope, authentication, status truthfulness or reply limits. Existing conversation history stays intact. Static offline/status speech remains generic and truthful. Remove the local file to return to fallback.
+
 ## Behavior and verification
 
 One unit walks at a time, within one orthogonal cell of its manual home, only into vacant/unreserved cells. Waiting/unknown/done units stop; dragging wins. Hidden windows/layout blocks stop movement decisions. A full board intentionally stays still. Current messages wrap and scroll; **全文 ↗** freezes the opened message while new replies arrive, with selectable text and Esc/close. Old already-truncated history cannot be recovered; new replies retain up to 1600 characters. Click the portrait to cycle outfits. New wording applies to future replies; existing conversation is retained.

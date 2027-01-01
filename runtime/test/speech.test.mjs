@@ -13,9 +13,13 @@ import {
 } from "../mods/fay-tactics-atelier/speech.js";
 import {
   instructions,
+  readLocalPersona,
+  conversationInstructions,
+  personaStatus,
   readHistory,
   saveHistory,
 } from "../mods/fay-tactics-atelier/companion.js";
+import { providerInvocation } from "../mods/fay-tactics-atelier/providers.js";
 import {
   reactionText,
   activityLook,
@@ -240,7 +244,16 @@ test("actual delayed request keeps full reply and cannot replace an open reader 
     routeFor: async () => ({ provider: "claude" }),
     providerName: () => "Synthetic",
     providerHistory: (history) => history,
-    providerInvocation: () => ({ command: "synthetic-provider", args: [] }),
+    readLocalPersona: async () => ({
+      prompt: "synthetic persona",
+      source: "local",
+    }),
+    readTextFile: async () => null,
+    appHome: () => "/synthetic",
+    providerInvocation: (_home, _route, _input, persona) => {
+      assert.equal(persona, "synthetic persona");
+      return { command: "synthetic-provider", args: [] };
+    },
     exec: () => new Promise((resolve) => (complete = resolve)),
     home: () => "",
     compactStatus: () => ({ state: "ready" }),
@@ -330,4 +343,72 @@ test("all generated outfit states resolve to present versioned PNGs; strategist 
     portraitAsset({}, { waiting: 0 }, null, fayOutfits[0]),
     "fay-portrait.png",
   );
+});
+
+test("local persona is read explicitly, refreshed and safely falls back", async () => {
+  const marker = "<!-- fay-persona:v1 -->";
+  const path = "/synthetic/fay-character-persona.md";
+  let raw = marker + "\n初回の合成人格";
+  const read = async (actual) => {
+    assert.equal(actual, path);
+    return raw;
+  };
+  assert.deepEqual(await readLocalPersona(read, "/synthetic"), {
+    prompt: "初回の合成人格",
+    source: "local",
+  });
+  raw = marker + "\r\n更新した合成人格";
+  assert.equal(
+    (await readLocalPersona(read, "/synthetic")).prompt,
+    "更新した合成人格",
+  );
+  for (const [value, source] of [
+    [null, "missing"],
+    ["普通のファイル", "invalid"],
+    [marker + "\n", "invalid"],
+    [marker + "\n" + "a".repeat(12001), "invalid"],
+  ]) {
+    raw = value;
+    const result = await readLocalPersona(read, "/synthetic");
+    assert.deepEqual(result, { prompt: null, source });
+    assert.equal(conversationInstructions(result.prompt), instructions);
+    assert.match(personaStatus(result.source), /標準/);
+  }
+  assert.deepEqual(
+    await readLocalPersona(async () => {
+      throw Error("synthetic");
+    }, "/synthetic"),
+    { prompt: null, source: "unreadable" },
+  );
+});
+
+test("both providers apply the local persona only to conversation, preserving constraints", () => {
+  const persona = "合成の星読み人格";
+  const input = {
+    history: [],
+    status: { state: "unknown" },
+    question: "質問",
+    mode: "manual",
+  };
+  for (const provider of ["claude-code", "codex"]) {
+    const route = { provider, configDir: ".synthetic" };
+    const call = providerInvocation("/synthetic", route, input, persona);
+    const prompt =
+      provider === "claude-code"
+        ? call.args[call.args.indexOf("--system-prompt") + 1]
+        : call.args.at(-1);
+    assert.ok(prompt.includes(persona));
+    assert.ok(prompt.includes(instructions));
+    assert.ok(prompt.indexOf(persona) < prompt.indexOf(instructions));
+    assert.ok(
+      !providerInvocation("/synthetic", route, undefined, persona)
+        .args.join(" ")
+        .includes(persona),
+    );
+    assert.ok(
+      !providerInvocation("/synthetic", route, input)
+        .args.join(" ")
+        .includes(persona),
+    );
+  }
 });

@@ -28,7 +28,7 @@ import {
   claudeInvocation,
   conversationPrompt,
   describeAuth,
-  instructions,
+  conversationInstructions,
   parseClaude,
 } from "./companion.js";
 
@@ -103,10 +103,11 @@ export function providerInvocation(
   home: string,
   route: Route,
   input?: ConversationInput,
+  persona?: string | null,
 ) {
   if (route.provider === "claude-code") {
     const args = input
-      ? claudeArgs(input, route.model)
+      ? claudeArgs(input, route.model, persona)
       : ["--safe-mode", "auth", "status", "--json"];
     return claudeInvocation(home, route.configDir, args);
   }
@@ -149,7 +150,7 @@ export function providerInvocation(
         "--json",
         ...(route.model ? ["--model", route.model] : []),
         "--",
-        `${instructions}\n\n${JSON.stringify(conversationPrompt(input))}`,
+        `${conversationInstructions(persona)}\n\n${JSON.stringify(conversationPrompt(input))}`,
       ]
     : ["login", "status"];
   const credentialArgs = route.credentialStore
